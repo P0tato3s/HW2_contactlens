@@ -15,6 +15,8 @@ import pandas as pd
 
 dataSets = ['contact_lens_training_1.csv', 'contact_lens_training_2.csv', 'contact_lens_training_3.csv']
 
+TEST_FILE = "contact_lens_test.csv"
+
 # Exact column names in the CSVs
 FEATURES = ['Age', 'Spectacle Prescription', 'Astigmatism', 'Tear Production Rate']
 LABEL    = 'Recommended Lenses'
@@ -33,13 +35,14 @@ for _, row in df_test.iterrows():
     dbTest.append(row.tolist())
 
 # Encode test features and labels
-X_test = df_test[FEATURES].replace({
-        'Age': age_map,
-        'Spectacle Prescription': spectacle_map,
-        'Astigmatism': astig_map,
-        'Tear Production Rate': tear_map
-     }).values
-y_test = df_test[LABEL].map(class_map).values
+X_test = pd.DataFrame({
+    'Age':                     df_test['Age'].map(age_map),
+    'Spectacle Prescription':  df_test['Spectacle Prescription'].map(spectacle_map),
+    'Astigmatism':             df_test['Astigmatism'].map(astig_map),
+    'Tear Production Rate':    df_test['Tear Production Rate'].map(tear_map),
+}, dtype='int64').to_numpy()
+
+y_test = df_test[LABEL].map(class_map).astype('int64').to_numpy()
 
 for ds in dataSets:
 
@@ -54,13 +57,14 @@ for ds in dataSets:
         dbTraining.append(row.tolist())
 
     # Encode training features and labels
-    X = df_train[FEATURES].replace({
-            'Age': age_map,
-            'Spectacle Prescription': spectacle_map,
-            'Astigmatism': astig_map,
-            'Tear Production Rate': tear_map
-        }).values
-    Y = df_train[LABEL].map(class_map).values
+    X = pd.DataFrame({
+        'Age':                     df_train['Age'].map(age_map),
+        'Spectacle Prescription':  df_train['Spectacle Prescription'].map(spectacle_map),
+        'Astigmatism':             df_train['Astigmatism'].map(astig_map),
+        'Tear Production Rate':    df_train['Tear Production Rate'].map(tear_map),
+    }, dtype='int64').to_numpy()
+
+    Y = df_train[LABEL].map(class_map).astype('int64').to_numpy()
 
     #Loop your training and test tasks 10 times here
     acc_list = []
