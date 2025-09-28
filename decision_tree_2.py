@@ -4,7 +4,7 @@
 # SPECIFICATION: Train depth-limited decision trees on 3 training sets and
 #                report the average accuracy on contact_lens_test.csv
 # FOR: CS 4210- Assignment #2
-# TIME SPENT: how long it took you to complete the assignment
+# TIME SPENT: 2 hours
 #-----------------------------------------------------------*/
 
 #IMPORTANT NOTE: YOU ARE ALLOWED TO USE ANY PYTHON LIBRARY TO COMPLETE THIS PROGRAM
